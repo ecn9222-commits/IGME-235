@@ -1,0 +1,122 @@
+html {
+    max-width: 1440px;
+    min-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
+
+    scroll-behavior: smooth;
+}
+
+body {
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    overflow-wrap: break-word;
+
+    margin: 1rem 3rem;
+
+    background-color: magenta;
+}
+
+/* STYLING HEADER AND NAV */
+header {
+    display: grid;
+
+    grid-template-areas: "header_title nav";
+    grid-template-columns: 40% 60%;
+    grid-template-rows: auto;
+
+    background-color: pink;
+}
+
+nav {
+    display: grid;
+
+    grid-template-areas: "home doc";
+    grid-template-columns: auto auto;
+    grid-template-rows: auto;
+}
+
+/* STYLING TITLE SECTION */
+section#title {
+    display: grid;
+
+    grid-template-columns: auto;
+    grid-template-rows: auto auto auto;
+    gap: 1rem;
+
+    justify-self: center;
+    justify-items: center;
+    align-items: center;
+
+    margin: 2rem 0;
+    padding: 2rem;
+
+    background-color: plum;
+    border: 2px solid red;
+    border-radius: 15px;
+}
+
+section#title > * {
+    width: fit-content;
+}
+
+/* STYLING STORY SECTIONS */
+section.story_section {
+    display: grid;
+
+    grid-template-areas:
+        "section_header image_area"
+        "paragraph paragraph";
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 1rem;
+
+    margin: 2rem 0;
+    padding: 2rem 3rem;
+
+    background-color: plum;
+    border: 2px solid purple;
+    border-radius: 15px;
+}
+
+section.story_section > * {
+    margin: 0;
+    padding: 0;
+}
+
+section.story_section > h2 {
+    grid-area: section_header;
+
+    width: fit-content;
+    justify-self: left;
+    align-self: end;
+}
+
+section.story_section > div.image_area {
+    grid-area: image_area;
+    height: 5rem;
+}
+
+section.story_section > p {
+    grid-area: paragraph;
+}
+
+/* TEXT STYLING */
+h1 {
+    font-size: 5em;
+}
+
+header h1 {
+    font-size: 4em;
+}
+
+section.story_section h2 {
+    font-size: 2em;
+}
+
+section#title div#title_images_container {
+    width: auto;
+    aspect-ratio: 1 / 1;
+    border: 1px solid black;
+}
