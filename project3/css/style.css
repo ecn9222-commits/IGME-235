@@ -57,7 +57,7 @@ section#title {
     border-radius: 15px;
 }
 
-section#title > * {
+section#title>* {
     width: fit-content;
 }
 
@@ -80,12 +80,12 @@ section.story_section {
     border-radius: 15px;
 }
 
-section.story_section > * {
+section.story_section>* {
     margin: 0;
     padding: 0;
 }
 
-section.story_section > h2 {
+section.story_section>h2 {
     grid-area: section_header;
 
     width: fit-content;
@@ -93,12 +93,12 @@ section.story_section > h2 {
     align-self: end;
 }
 
-section.story_section > div.image_area {
+section.story_section>div.image_area {
     grid-area: image_area;
     height: 5rem;
 }
 
-section.story_section > p {
+section.story_section>p {
     grid-area: paragraph;
 }
 
@@ -119,4 +119,21 @@ section#title div#title_images_container {
     width: auto;
     aspect-ratio: 1 / 1;
     border: 1px solid black;
+
+    position: relative;
+}
+
+div#title_image_container #character {
+    position: relative;
+    height: 100%;
+}
+
+div#title_images_container #speech {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
 }
