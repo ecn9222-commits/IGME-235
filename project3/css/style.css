@@ -37,6 +37,26 @@ nav {
     grid-template-rows: auto;
 }
 
+/* SYLING MAP SECTION */
+section#map_display {
+    margin: 2rem 0;
+    padding: 2rem;
+
+    background-color: plum;
+    border: 2px solid red;
+    border-radius: 15px;
+}
+
+div#map_components {
+    border: 2px solid green;
+    position: relative;
+}
+
+section#map_display img#map {
+    object-fit: cover;
+    width: 100%;
+}
+
 /* STYLING TITLE SECTION */
 section#title {
     display: grid;
@@ -59,6 +79,34 @@ section#title {
 
 section#title>* {
     width: fit-content;
+}
+
+section#title div#title_images_container {
+    width: auto;
+    aspect-ratio: 1 / 1;
+    border: 1px solid black;
+
+    width: 40vh;
+    height: 40vh;
+
+    position: relative;
+}
+
+div#title_images_container #character {
+    position: relative;
+
+    object-fit: cover;
+    width: 100%;
+}
+
+div#title_images_container #speech {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
 }
 
 /* STYLING STORY SECTIONS */
@@ -113,27 +161,4 @@ header h1 {
 
 section.story_section h2 {
     font-size: 2em;
-}
-
-section#title div#title_images_container {
-    width: auto;
-    aspect-ratio: 1 / 1;
-    border: 1px solid black;
-
-    position: relative;
-}
-
-div#title_image_container #character {
-    position: relative;
-    height: 100%;
-}
-
-div#title_images_container #speech {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    pointer-events: none;
 }
