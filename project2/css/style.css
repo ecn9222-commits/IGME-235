@@ -1,0 +1,398 @@
+html {
+    max-width: 1440px;
+    min-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
+
+    scroll-behavior: smooth;
+
+    background-color: rgb(1, 1, 43);
+}
+
+body {
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(95, 95, 217);
+
+    overflow-wrap: break-word;
+}
+
+main {
+    padding: 2em;
+    background-color: rgb(95, 95, 217);
+    color: rgb(1, 1, 43);
+}
+
+div#slideshow {
+    background-color: rgba(0, 0, 139, 0.25);
+    border: 2px solid darkblue;
+    padding: 1rem 0;
+    margin: 1rem 2rem 2rem 2rem;
+}
+
+div#carouselPeek {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-inner {
+    align-items: center;
+}
+
+.q_content {
+    background-color: rgb(137, 137, 238);
+    min-height: 20em;
+    height: auto;
+    width: auto;
+
+    display: grid;
+    grid-template-areas:
+        "number"
+        "question"
+        "possibleAnswers"
+        "checkResult"
+        "checkButton"
+        "answer"
+        "revealButton";
+
+    grid-template-rows: auto;
+
+    padding: 5rem;
+}
+
+div.q_content .q_answer {
+    visibility: hidden;
+}
+
+#carouselPeek {
+    gap: 0;
+}
+
+.carousel-overlay-controls {
+    padding: 0 3rem;
+}
+
+.q_checkAnswers,
+.q_reveal {
+    width: 50%;
+    height: 3em;
+    margin: 0.25rem auto 1rem auto;
+}
+
+.q_answer,
+.q_checkResult {
+    margin: auto;
+    min-height: 2.5em;
+    height: auto;
+    width: 40%;
+    text-align: center;
+    align-content: center;
+
+    font-weight: 500;
+
+    background-color: rgba(0, 0, 139, 0.1);
+    border-radius: 7px;
+}
+
+.q_possibleAnswers {
+    width: 50%;
+    margin: auto;
+    padding: 2rem;
+}
+
+.q_possibleAnswers div {
+    padding-left: 1rem;
+}
+
+label {
+    padding-left: 1em;
+}
+
+div#showAll {
+    display: none;
+    width: 100%;
+    padding: 1rem 5rem 2rem 5rem;
+}
+
+button#switchDisplay {
+    display: block;
+    margin: 1rem;
+    margin-left: auto;
+    margin-right: 5rem;
+    margin-bottom: 0;
+
+    padding: 0.5rem;
+
+    background-color: rgba(24, 24, 101, 0.8);
+}
+
+.carousel-item {
+    justify-content: center;
+}
+
+/* Format header & footer */
+
+header,
+footer {
+    background-color: darkblue;
+    color: lightblue;
+
+    width: 100%;
+
+    padding: 2rem 3rem;
+}
+
+header {
+    display: grid;
+    grid-template-areas:
+        "title title title"
+        "category num_questions generate";
+    grid-template-columns: 3fr 5em 2fr;
+    grid-template-rows: 3fr 1fr;
+    gap: 1rem;
+    border-bottom: 10px solid rgba(0, 0, 139, 0.75);
+    background-clip: padding-box;
+}
+
+header h1 {
+    grid-area: title;
+    font-size: 8em;
+    text-align: center;
+    border-bottom: 5px dashed rgba(1, 1, 43, 0.5);
+    border-top: 5px dashed rgba(1, 1, 43, 0.5);
+}
+
+header #category {
+    grid-area: category;
+    margin-left: 5rem;
+}
+
+header #num_questions {
+    grid-area: num_questions;
+}
+
+header #generate {
+    grid-area: generate;
+    margin-right: 5rem;
+}
+
+footer {
+    display: grid;
+    grid-template-areas: "name documentation prototype";
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto;
+}
+
+footer #name {
+    grid-area: name;
+}
+
+footer #doc {
+    grid-area: documentation;
+}
+
+footer #proto {
+    grid-area: prototype;
+}
+
+footer>* {
+    padding: 1rem;
+}
+
+/* Changing link styles */
+a {
+    color: lightblue;
+    text-decoration: underline;
+}
+
+a:link {
+    color: lightblue;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: rgb(134, 171, 184);
+    text-decoration: underline;
+}
+
+a:focus {
+    color: rgb(104, 138, 149);
+    text-decoration: underline;
+}
+
+a:hover {
+    color: rgb(104, 138, 149);
+    text-decoration: underline;
+}
+
+a:active {
+    color: rgb(149, 189, 202);
+    text-decoration: underline;
+}
+
+/* Some element styling for throughout the page */
+button {
+    background-color: rgb(50, 50, 179);
+    border-color: rgb(84, 103, 195);
+    color: lightblue;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+button:disabled {
+    background-color: rgba(50, 50, 179, 0.5);
+    border-color: rgb(84, 103, 195, 0.5);
+    color: rgba(173, 216, 230, 0.5);
+}
+
+button.ctrlBtn {
+    background-color: rgba(24, 24, 101, 0.8);
+}
+
+button.cntrlBtn:disabled {
+    background-color: rgba(24, 24, 101, 0.5);
+}
+
+select {
+    background-color: rgb(137, 137, 238);
+    color: rgb(1, 1, 43);
+    font-weight: 600;
+
+    padding: 0 0.5rem;
+
+    border-radius: 7px;
+}
+
+h3 {
+    font-size: 1.5em;
+}
+
+h2 {
+    font-size: 2em;
+}
+
+input[type="radio"] {
+    accent-color: rgb(1, 1, 43);
+}
+
+
+/* Resizing for mobile */
+@media screen and (max-width: 900px) {
+    body {
+        font-size: 16px;
+    }
+
+    header,
+    footer {
+        padding: 2rem 0;
+    }
+
+    header {
+        display: grid;
+        grid-template-areas:
+            "title"
+            "category"
+            "num_questions"
+            "generate";
+        grid-template-columns: auto;
+        grid-template-rows: 3fr 1fr 1fr 1fr;
+        gap: 1rem;
+    }
+
+    header h1 {
+        width: 100%;
+        font-size: 6em;
+    }
+
+    header #category {
+        margin-left: 0;
+        max-width: 96vw;
+        margin-left: auto;
+        margin-right: auto;
+
+    }
+
+    header #num_questions {
+        width: 5em;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    header #generate {
+        margin: auto;
+        width: 50%;
+        height: 100%;
+    }
+
+    footer {
+        grid-template-areas:
+            "documentation prototype"
+            "name name";
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto;
+    }
+
+    footer>* {
+        padding: 1rem;
+    }
+
+    footer #doc {
+        margin-left: auto;
+    }
+
+    footer #proto {
+        margin-right: auto;
+    }
+
+    footer #name {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    button#switchDisplay {
+        margin: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 0;
+
+        padding: 0.5rem;
+
+        background-color: rgba(24, 24, 101, 0.8);
+    }
+
+    main {
+        padding: 2em 0.25em;
+    }
+
+    div#slideshow {
+        margin: 1rem 0.25rem 2rem 0.25rem;
+    }
+
+    .q_content {
+        padding: 1rem;
+    }
+
+    .q_possibleAnswers {
+        width: auto;
+        margin: auto;
+        padding: 2rem 0;
+    }
+
+    .q_checkAnswers,
+    .q_reveal {
+        width: 75%;
+    }
+
+    .q_answer,
+    .q_checkResult {
+        width: 60%;
+    }
+
+    .carousel-overlay-controls {
+        padding: 0 1rem;
+    }
+
+    div#showAll {
+        padding: 1rem 0.5rem 2rem 0.5rem;
+    }
+}
