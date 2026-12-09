@@ -1,0 +1,98 @@
+body {
+    /* TODO 1: Set a sans-serif font. */
+    text-align: center;
+    background-color: #eee;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#game {
+    /* TODO 2: Set as a grid container with three 120px columns and rows (top to bottom) of 40px, 140px, 90px, 50px, 40px. */
+    display: grid;
+    grid-template-columns: 120px 120px 120px;
+    grid-template-rows: 40px 140px 90px 50px 40px;
+
+    gap: 5px;
+    justify-content: center;
+    grid-template-areas:
+        "weight score score"
+        "ship ship ship"
+        "cargo1 cargo2 cargo3"
+        "message message message"
+        "launch launch restart";
+}
+
+/* TODO 3: Assign each element to its named grid area. */
+#weight {
+    grid-area: weight;
+}
+
+#score {
+    grid-area: score;
+}
+
+#pixi-container {
+    grid-area: ship;
+}
+
+#cargo1 {
+    grid-area: cargo1;
+}
+
+#cargo2 {
+    grid-area: cargo2;
+}
+
+#cargo3 {
+    grid-area: cargo3;
+}
+
+#message {
+    grid-area: message;
+}
+
+#launch {
+    grid-area: launch;
+}
+
+#restart {
+    grid-area: restart;
+}
+
+.cell {
+    /* TODO 4: Use Flexbox to center content vertically and horizontally. */
+    display: flex;
+    /* align-items: center; */
+    align-content: center;
+    /* justify-items: center; */
+    justify-content: center;
+
+    flex-direction: column;
+    /* TODO 5: Add a solid 1px gray border and a white background. */
+    border: 1px solid gray;
+    background-color: white;
+}
+
+.cargo {
+    cursor: pointer;
+}
+
+.cargo:disabled {
+    cursor: default;
+}
+
+#message {
+    background-color: #ddd;
+}
+
+#message.overloaded {
+    /* TODO 5: Set the background color to lightcoral. */
+    background-color: lightcoral;
+}
+
+#message.launched {
+    background-color: lightgreen;
+}
+
+#pixi-container {
+    background-color: #222;
+}
