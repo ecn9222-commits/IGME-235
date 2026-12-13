@@ -1,96 +1,99 @@
 "use strict"
 
-// Define the location class
-class Location {
-    constructor(name = "", xPercentage = "50%", yPercentage = "50%", unlockNext = [], stateImages) {
-        // The name of the location
-        this.name = name;
-        // The percentage of the map width the location is from the left side of map
-        this.xPercentage = xPercentage;
-        // The percentage of the map height the location is from the top side of map
-        this.yPercentage = yPercentage;
-        // A array of location names to unlock when this location is completed
-        this.unlockNext = unlockNext;
-        // An array of possible state images for the location
-        // The first one will be automatically created when the element is created
-        this.stateImages = stateImages;
-        // Track the current state image index
-        this.stateIndex = 0;
-    }
-
-    // Add a location marker to the map based on the location's values
-    //  - param is the div element containing all the map components
-    createMarker(mapDiv) {
-        let newMarker = document.createElement('img');
-        newMarker.id = `marker_${this.name}`;
-
-        // add into page
-        mapDiv.appendChild(newMarker);
-
-        newMarker = document.querySelector(`#marker_${this.name}`);
-        console.log(newMarker);
-
-        // Add styling
-        newMarker.style.width = "5%";
-        newMarker.style.aspectRatio = "1 / 1";
-        newMarker.style.position = "absolute";
-        newMarker.style.top = this.yPercentage;
-        newMarker.style.left = this.xPercentage;
-        newMarker.src = this.stateImages[this.stateIndex];
-        newMarker.style.border = "2px solid black";
-
-        // Add method for what to do when marker is clicked
-        newMarker.addEventListener('click', () => {
-            console.log("clicked");
-        });
-    }
-}
-
-// Define the character class
-class Character {
-    constructor(characterElement, currentPositionDiv, characterDivOrderArray = []) {
-        // A reference to the image element which is the character
-        this.characterElement = characterElement;
-        // Get a reference to the div the img is currently in
-        // Should be the first element in the div order array
-        this.currentPositionDiv = currentPositionDiv;
-        // a list of strings which are the ids of the story sections in the order the character
-        // should appear in them
-        this.characterDivOrderArray = characterDivOrderArray;
-        // set a tracker for the current position index
-        this.currentPositionIndex = 0;
-    }
-
-    goToNextPosition() {
-        // console.log(character);
-        // console.log(this.characterDivOrderArray.length);
-        if (this.characterDivOrderArray.length != 0
-            && this.currentPositionIndex < this.characterDivOrderArray.length - 1) {
-            this.currentPositionIndex++;
-            this.currentPositionDiv = this.characterDivOrderArray[this.currentPositionIndex];
-            // console.log(document.querySelector(`${this.currentPositionDiv} div.image_area`));
-            document.querySelector(`${this.currentPositionDiv} div.image_area`).appendChild(this.characterElement);
-            this.characterElement.style.height = "100%";
-        }
-    }
-}
-
-
 // Assign character values after window load
 window.onload = (e) => {
-    // Create array of position div names
-    let characterDivOrder = ["#title", "#intro", "#first", "#second", "#third", "#fourth", "#fifth"];
     // Create character object
-    character = new Character(document.querySelector("#character"),
-        characterDivOrder[0], characterDivOrder);
-    console.log(character);
-    // Set the onclick method of the img element to the next method
-    character.characterElement.onclick = () => { character.goToNextPosition(); }
+    character = new Character(document.querySelector("#character"));
+    // Set the onclick method of the img element at the start so that it will go to the Fieldswood
+    // story section, and then will update its onclick to be empty after that
+    character.characterElement.onclick = () => {
+        character.goToPosition("#fieldswood");
+        document.querySelector("#intro").scrollIntoView({ block: "center" });
+        character.characterElement.onclick = null;
+    }
 
-    // Create a add test marker
-    let stateImages = ["media/lockSketch.png", "media/lockOpenSketch.png", "media/starCompleteSketch.png"];
-    let markerTest = new Location("test", "4.5%", "18%", [], stateImages);
-    markerTest.createMarker(document.querySelector("#map_components"));
+    // Create all setting objects
+    let settings = [];
+    // creating each dynamically by filtering buttons in each section and pulling
+    // their data
+    let settingSections = Array.from(document.querySelectorAll("section.story_section"));
+    for (let i = 0; i < settingSections.length; i++) {
+        // Get IDs for all child setting sections
+        let buttons = Array.from(settingSections[i].querySelectorAll(':scope button'));
+        let childSectionIDs = [];
+        for (let j = 0; j < buttons.length; j++) {
+            if (buttons[j].dataset.travelType == "travel") {
+                childSectionIDs.push(buttons[j].dataset.destination);
+            }
+        }
+
+        // create Setting and push to array
+        let newSetting = new Setting(`#${settingSections[i].id}`, childSectionIDs);
+        settings.push(newSetting);
+    }
+
+    // Add a click event to all buttons - make behavior differ based on whether
+    // the button is meant to travel to a child section or complete the current section
+    let allButtons = Array.from(document.querySelectorAll("button"));
+    for (let btn of allButtons) {
+        btn.onclick = () => {
+            // get next section
+            let nextSection = document.querySelector(`section#${btn.dataset.destination}`);
+
+            // actions done if a travel button
+            if (btn.dataset.travelType == "travel" || btn.dataset.travelType == "both") {
+
+                // Set the next inner section in the setting that isn't currently visible to visible
+                setInnerVisible(nextSection);
+            }
+
+            // actions done if a complete button
+            if (btn.dataset.travelType == "complete" || btn.dataset.travelType == "both") {
+                // Set this setting to complete
+                btn.parentElement.parentElement.parentElement.dataset.complete = "true";
+
+                // Get the Setting corresponding to this section
+                let sectionID = nextSection.id;
+                let settingObject = undefined;
+                for (let set of settings) {
+                    if (set.settingSection.id == sectionID) {
+                        settingObject = set;
+                        break;
+                    }
+                }
+
+                // If setting is complete, set the next hidden inner section of the nextSection to visible
+                // and update dataset value
+                if (settingObject.checkComplete) {
+                    nextSection.dataset.complete = "true";
+                    setInnerVisible(nextSection);
+                }
+            }
+
+            // actions done for both
+            nextSection.scrollIntoView({ block: "center" })
+            character.goToPosition(`#${nextSection.id}`);
+
+            btn.disabled = true;
+        }
+    }
+
 }
 
 let character;
+
+// Change the next hidden inner_section of a section to being visible
+function setInnerVisible(nextSection) {
+    let innerSections = Array.from(nextSection.querySelectorAll(".inner_section"));
+    for (let inner of innerSections) {
+        if (inner.dataset.visible == "false") {
+            inner.style.backgroundColor = "transparent";
+            for (let childElement of inner.children) {
+                childElement.style.visibility = "visible";
+            }
+
+            inner.dataset.visible = "true";
+            break;
+        }
+    }
+}

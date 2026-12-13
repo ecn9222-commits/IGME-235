@@ -41,10 +41,89 @@
             a "Click Me!" text bubble. Once the player clicks on them, they will move slightly down the page to the
             first story section on the page, so that it is easy for the player to find them the first time.</p>
         <h2>Mockups</h2>
-            <img src="media/Project3Mockup1.jpg" alt="Design mockup #1">
-            <img src="media/Project3Mockup2.jpg" alt="Design mockup #2">
+        <img src="media/Project3Mockup1.jpg" alt="Design mockup #1">
+        <img src="media/Project3Mockup2.jpg" alt="Design mockup #2">
         <h2>Other</h2>
         <p>Nothing else at this time.</p>
+
+        <h1>Documentation</h1>
+        <h2>Process</h2>
+        <p>
+            The first step of the process what getting a basic character movement throughout the page working with the
+            prototype,
+            which can be found <a href="index_Prototype.html">here</a>. This was used for peer reviews, at which point
+            it became clear that
+            the original concept didn't have enough interactivity with the user for people to know what to do with it.
+        </p>
+        <p>
+            This lead me to redesign the concept a bit (pictured below). While my original redesign had a map concept,
+            that was scrapped due to time,
+            but I kept the idea of the player stepping through the story by going from location to location.
+        </p>
+        <img src="media/Project3IdeaAdjustment.jpeg">
+        <p>
+            From there, the next step I took was to design the story, which I did in a google doc here: <a
+                href="https://docs.google.com/document/d/1vCbxuakrQQE3klcuChscgw1wMBpnVCdE2l84leuTZew/edit?usp=sharing">link</a>
+        </p>
+        <p>
+            After that, I designed/updated the two classes needed for the page, Character and Setting. I think used
+            these classes
+            inside window.onload as part of linking story sections to each other, adding functionality to buttons, and
+            unhiding
+            story sections as the user moves through the story.
+        </p>
+        <p>
+            I also updated CSS styling throughout this process, but also spent time at the end to finalize styling.
+        </p>
+        <h2>Sources</h2>
+        <p>Links to resources used:</p>
+        <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes">ES6 Classes</a></li>
+            <li><a
+                    href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector#get_direct_descendants_using_the_scope_pseudo-class">Using
+                    :scope</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView">Using scollIntoView()
+                    to move around the page without using a elements</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild">appendChild() to move
+                    character around</a></li>
+        </ul>
+        <h2>Special Things</h2>
+        <p>
+            There arent't many "hidden" things on the page; it pretty much just is the ability to step through the
+            story. However, I should probably include that
+            going out of order in the buttons doesn't break the program. The player could open every single button under
+            the Fieldswood section, and then scroll between
+            sections and press random buttons. The character image moves to the location that the character would've
+            last "traveled to". (For example if the user presses the
+            "Cartographer" button in Fieldswood, then the player "travels" to the Cartographer section), but that
+            doesn't stop users from available clicking buttons in
+            other sections.
+        </p>
+        <h2>How This Met the Requirements</h2>
+        <h3>Functional</h3>
+        <p>
+            Uses the "JavaScript & the Browser DOM" tech stack. Program is used to tell a story in an interesting way,
+            and is easy to use/figure out and it fits the needs of the program.
+        </p>
+        <h3>Design & Interaction</h3>
+        <p>
+            Design with purposefully-chosen colors, labeled sections, directions to help guide user on when to chose a button.
+            (Mostly) responsive design.
+        </p>
+        <h3>Media</h3>
+        <p>
+            Media is resized to be optimal for web.
+        </p>
+        <h3>HTML/CSS</h3>
+        <p>
+            HTML & CSS validates (there is a warning because I used h1 twice). CSS and JS are in separate files.
+        </p>
+        <h3>Code Conventions</h3>
+        <p>
+            Created two ES6 classes (Character and Setting). Followed all other conventions. Build Settings class and code within
+            window.onload so that transitions within the story didn't need to be hardcoded in, and untilized dataset values on elements
+            to be able to use the same methods on many things.
+        </p>
     </main>
 
     <footer>

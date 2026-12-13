@@ -5,6 +5,8 @@ html {
     margin-right: auto;
 
     scroll-behavior: smooth;
+
+    background-color: rgb(7, 11, 52);
 }
 
 body {
@@ -15,7 +17,11 @@ body {
 
     margin: 1rem 3rem;
 
-    background-color: magenta;
+    background-color: rgb(164, 220, 164);
+}
+
+body>* {
+    padding: 3rem 2rem;
 }
 
 /* STYLING HEADER AND NAV */
@@ -23,22 +29,67 @@ header {
     display: grid;
 
     grid-template-areas: "header_title nav";
-    grid-template-columns: 40% 60%;
+    grid-template-columns: 60% 40%;
     grid-template-rows: auto;
 
-    background-color: pink;
+    background-color: rgb(33, 74, 48);
+
+    padding: 3rem 5rem;
+}
+
+header h1 {
+    color: rgb(212, 234, 228);
 }
 
 nav {
+    grid-area: nav;
+
     display: grid;
 
-    grid-template-areas: "home doc";
+    grid-template-areas: "home proposal";
     grid-template-columns: auto auto;
     grid-template-rows: auto;
+
+    align-items: center;
+}
+
+nav #home {
+    grid-area: home;
+
+    justify-self: right;
+    padding-right: 1rem;
+}
+
+nav #proposal {
+    grid-area: proposal;
+    justify-self: left;
+    padding-left: 1rem;
+}
+
+a:link {
+    color: rgba(212, 234, 228, 0.9);
+}
+
+a:visited {
+    color: rgba(175, 207, 198, 0.9);
+}
+
+a:focus {
+    color: rgb(7, 11, 52, 0.9);
+}
+
+a:hover {
+    color: rgb(7, 11, 52, 0.9);
+}
+
+a:active {
+    color: rgb(80, 10, 92);
 }
 
 /* SYLING MAP SECTION */
-section#map_display {
+/* The map section was removed due to time. May be 
+added back on in the future if I continue working on this. */
+/* section#map_display {
     margin: 2rem 0;
     padding: 2rem;
 
@@ -55,7 +106,7 @@ div#map_components {
 section#map_display img#map {
     object-fit: cover;
     width: 100%;
-}
+} */
 
 /* STYLING TITLE SECTION */
 section#title {
@@ -72,8 +123,8 @@ section#title {
     margin: 2rem 0;
     padding: 2rem;
 
-    background-color: plum;
-    border: 2px solid red;
+    background-color: rgb(147, 188, 202);
+    border: 2px solid rgb(80, 10, 92);
     border-radius: 15px;
 }
 
@@ -84,7 +135,7 @@ section#title>* {
 section#title div#title_images_container {
     width: auto;
     aspect-ratio: 1 / 1;
-    border: 1px solid black;
+    border: 1px solid rgb(80, 10, 92);
 
     width: 40vh;
     height: 40vh;
@@ -110,44 +161,101 @@ div#title_images_container #speech {
 }
 
 /* STYLING STORY SECTIONS */
-section.story_section {
+section.story_section,
+section.intro_section {
     display: grid;
 
     grid-template-areas:
         "section_header image_area"
-        "paragraph paragraph";
+        "inner_1 inner_1"
+        "inner_2 inner_2";
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto auto;
     gap: 1rem;
 
-    margin: 2rem 0;
+    margin: 2rem 2rem;
     padding: 2rem 3rem;
 
-    background-color: plum;
-    border: 2px solid purple;
+    background-color: rgb(147, 188, 202);
+    border: 2px solid rgb(80, 10, 92);
     border-radius: 15px;
 }
 
-section.story_section>* {
+section.story_section>*,
+section.intro_section>* {
     margin: 0;
     padding: 0;
 }
 
-section.story_section>h2 {
+section.story_section>h2,
+section.intro_section>h2 {
     grid-area: section_header;
+
+    box-sizing: content-box;
 
     width: fit-content;
     justify-self: left;
     align-self: end;
+
+    padding-bottom: 0.25rem;
 }
 
-section.story_section>div.image_area {
+section.story_section>div.image_area,
+.intro_section>div.image_area {
     grid-area: image_area;
     height: 5rem;
 }
 
-section.story_section>p {
-    grid-area: paragraph;
+div.inner_section:nth-child(3) {
+    grid-area: inner_1;
+}
+
+div.inner_section:nth-child(4) {
+    grid-area: inner_2;
+}
+
+/* STYLING INNER SECTIONS */
+/* hide sections' content at beginning */
+.story_section div.inner_section {
+    background-color: rgba(80, 10, 92, 0.2);
+}
+
+.story_section div.inner_section>* {
+    visibility: hidden;
+}
+
+#fieldswood div.inner_section:nth-child(3) {
+    background-color: transparent;
+}
+
+#fieldswood div.inner_section:nth-child(3)>* {
+    visibility: visible;
+}
+
+div.inner_section {
+    margin: 1rem 2rem 0;
+    padding: 1rem;
+    border: 1px solid rgb(80, 10, 92);
+}
+
+.travel_buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    height: auto;
+    width: auto;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+button {
+    background-color: rgba(80, 10, 92, 0.5);
+    border-color: rgba(48, 6, 56, 0.5);
+
+    border-radius: 15px;
+
+    padding: 0.25rem 0.5rem;
 }
 
 /* TEXT STYLING */
@@ -159,6 +267,44 @@ header h1 {
     font-size: 4em;
 }
 
-section.story_section h2 {
+section.story_section h2,
+section.intro_section h2 {
     font-size: 2em;
+}
+
+p.directions {
+    color: rgb(40, 4, 46);
+    font-weight: 600;
+
+    padding-top: 1rem;
+    margin-bottom: 0;
+}
+
+
+/* Resizing mobile */
+@media screen and (max-width: 900px) {
+    header {
+        grid-template-areas: "header_title" "nav";
+
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+    }
+
+    body {
+        font-size: 16px;margin: 1rem 1rem;
+    }
+
+    body>* {
+        padding: 2rem 0.5rem;
+    }
+
+    section.intro_section, section.story_section {
+        margin: 2rem 0.25rem;
+        padding: 2rem;
+    }
+
+    div.inner_section {
+        margin: 1rem 0.25rem 0;
+    }
 }

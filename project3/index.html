@@ -7,6 +7,7 @@
     <title>Meet Ember!</title>
     <link rel="stylesheet" href="css/bootstrap-reboot.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/classes.js"></script>
     <script src="js/script.js"></script>
 </head>
 
@@ -15,103 +16,341 @@
     <header>
         <h1>Meet Ember!</h1>
         <nav>
-            <a href="index.html">Home</a>
-            <a href="proposal.html">Proposal & Documentation</a>
+            <a href="index.html" id="home">Home</a>
+            <a href="proposal.html" id="proposal">Proposal & Documentation</a>
         </nav>
     </header>
 
     <main>
-        <section id="map_display">
+        <!-- The start of a map display for the story. Removed due to time, but
+        may add it in later on -->
+        <!-- <section id="map_display">
             <div id="map_components">
                 <img src="media/mapSketch.png" alt="Map of the Story World" id="map">
             </div>
-        </section>
+        </section> -->
 
         <section id="title">
             <h1>Meet Ember!</h1>
             <div id="title_images_container">
-                <img src="media/stickman.png" alt="Drawing of Ember" id="character">
+                <img src="media/characterSketch.png" alt="Drawing of Ember" id="character">
                 <img src="media/character_speech.png" alt="Character Speech Bubble" id="speech">
             </div>
-            <h2>Join Ember as she tells you her story!</h2>
+            <h2>Join Ember as she begins her journey!</h2>
         </section>
 
-        <section class="story_section" id="intro">
+        <section class="intro_section" id="intro">
             <h2>Introduction</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Aperiam rerum eius facilis officiis sapiente
-                alias ex harum quidem odit fugit obcaecati inventore mollitia repudiandae expedita unde nisi, illum
-                assumenda facere nesciunt modi? Est, eligendi placeat sunt nihil aperiam unde quibusdam. Ipsam, quae hic
-                totam nihil repudiandae obcaecati inventore quibusdam praesentium iusto exercitationem explicabo porro
-                ipsa tempore fuga eaque corrupti cumque voluptate. Fugiat necessitatibus iure dolorem nostrum commodi
-                accusamus excepturi quos laborum blanditiis earum voluptas officia, debitis quas exercitationem
-                quibusdam iste facere molestias, quidem atque qui tempore quia recusandae culpa fuga. Temporibus sint
-                ad, delectus quae consequatur incidunt earum fugiat animi!</p>
+            <div class="inner_section">
+                <p>A young woman who was born and raised in Fieldswood, Ember has never traveled far from her home. The
+                    plain that the town was built on is surrounded by the ocean and a forest, with the nearby town of
+                    Seabrook their only neighbor. As a result it gets few visitors.
+                </p>
+                <p>
+                    Since she was young, Ember dreamed of traveling through the forest to see the world on the other
+                    side.
+                    Now that she is older and able to travel on her own, she plans to leave soon. Join her as she
+                    gathers
+                    supplies for her journey from others in her town.
+                </p>
+                <h3>Progress through the story with Ember and unlock more section by selecting choices at each location.</h3>
+            </div>
         </section>
 
-        <section class="story_section" id="first">
-            <h2>First</h2>
+        <section class="story_section" id="fieldswood" data-complete="false">
+            <h2>Fieldswood</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum illum, ad consequuntur sapiente est
-                provident, beatae, temporibus dicta dignissimos vitae quis odit? Eaque quo similique labore veniam unde
-                fugit aliquid cupiditate sit ex laboriosam fugiat et, dolorem odio. Sunt quos nemo beatae soluta
-                expedita iure vitae laborum quo tenetur ipsa ut animi, nulla dignissimos rem temporibus vero delectus
-                ducimus dolorum sapiente maiores nihil tempora! Porro, vero possimus? Vero placeat atque magni nobis
-                minus sed voluptates est quas repellat porro natus obcaecati cupiditate ab excepturi molestias veniam
-                voluptas, doloremque neque sit, qui quaerat, facilis dolorum ut repudiandae? Repellendus nesciunt ipsam
-                odit!</p>
+            <div class="inner_section" data-visible="true">
+                <p>
+                    Ember stands in the center of the town square. She has a list of all the places she must visit to
+                    gather supplies.
+                </p>
+                <p class="directions">
+                    Choose where she should go next:
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="food_vendor" data-travel-type="travel">Food Vendor</button>
+                    <button data-destination="seamstress" data-travel-type="travel">Seamstress</button>
+                    <button data-destination="healer" data-travel-type="travel">Healer</button>
+                    <button data-destination="cartographer" data-travel-type="travel">Cartographer</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember has now gathered all of the supplies she needs for her journey. She returns home. The next
+                    morning at dawn, she sets out east toward the road which leads through the forest.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="bridge" data-travel-type="both">Begin Journey</button>
+                </div>
+            </div>
         </section>
 
-        <section class="story_section" id="second">
-            <h2>Second</h2>
+        <section class="story_section" id="cartographer" data-complete="false">
+            <h2>Cartographer</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum illum, ad consequuntur sapiente est
-                provident, beatae, temporibus dicta dignissimos vitae quis odit? Eaque quo similique labore veniam unde
-                fugit aliquid cupiditate sit ex laboriosam fugiat et, dolorem odio. Sunt quos nemo beatae soluta
-                expedita iure vitae laborum quo tenetur ipsa ut animi, nulla dignissimos rem temporibus vero delectus
-                ducimus dolorum sapiente maiores nihil tempora! Porro, vero possimus? Vero placeat atque magni nobis
-                minus sed voluptates est quas repellat porro natus obcaecati cupiditate ab excepturi molestias veniam
-                voluptas, doloremque neque sit, qui quaerat, facilis dolorum ut repudiandae? Repellendus nesciunt ipsam
-                odit!</p>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Nearby, Ember finds a traveling cartographer sitting working on his maps.
+                </p>
+                <p>
+                    She explains that she is traveling through the forest, and asks if she could buy a map for her
+                    journey.
+                </p>
+                <p>
+                    The cartographer hands her a map, smiling and telling her it’s a gift for her first journey. He
+                    wishes her luck.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="fieldswood" data-travel-type="complete">Return to the Town Square</button>
+                </div>
+            </div>
         </section>
 
-        <section class="story_section" id="third">
-            <h2>Third</h2>
+        <section class="story_section" id="seamstress" data-complete="false">
+            <h2>Seamstress</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum illum, ad consequuntur sapiente est
-                provident, beatae, temporibus dicta dignissimos vitae quis odit? Eaque quo similique labore veniam unde
-                fugit aliquid cupiditate sit ex laboriosam fugiat et, dolorem odio. Sunt quos nemo beatae soluta
-                expedita iure vitae laborum quo tenetur ipsa ut animi, nulla dignissimos rem temporibus vero delectus
-                ducimus dolorum sapiente maiores nihil tempora! Porro, vero possimus? Vero placeat atque magni nobis
-                minus sed voluptates est quas repellat porro natus obcaecati cupiditate ab excepturi molestias veniam
-                voluptas, doloremque neque sit, qui quaerat, facilis dolorum ut repudiandae? Repellendus nesciunt ipsam
-                odit!</p>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember walks into the seamstress’ shop to pick up the clothes that she ordered the previous week. The
+                    seamstress tells her that they’re not quite ready yet, but asks Ember for a favor:
+                </p>
+                <p>
+                    “My next shipment of cloth never arrived from Seabrook. Could you head out there and see what
+                    happened?”
+                </p>
+                <p>
+                    Ember nods and leaves the shop.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="seabrook" data-travel-type="travel">Walk to Seabrook</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    The seamstress is thankful and gives you your finished order. You return to the town square.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="fieldswood" data-travel-type="complete">Return to the Town Square</button>
+                </div>
+            </div>
         </section>
 
-        <section class="story_section" id="fourth">
-            <h2>Fourth</h2>
+        <section class="story_section" id="seabrook" data-complete="false">
+            <h2>Seabrook</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum illum, ad consequuntur sapiente est
-                provident, beatae, temporibus dicta dignissimos vitae quis odit? Eaque quo similique labore veniam unde
-                fugit aliquid cupiditate sit ex laboriosam fugiat et, dolorem odio. Sunt quos nemo beatae soluta
-                expedita iure vitae laborum quo tenetur ipsa ut animi, nulla dignissimos rem temporibus vero delectus
-                ducimus dolorum sapiente maiores nihil tempora! Porro, vero possimus? Vero placeat atque magni nobis
-                minus sed voluptates est quas repellat porro natus obcaecati cupiditate ab excepturi molestias veniam
-                voluptas, doloremque neque sit, qui quaerat, facilis dolorum ut repudiandae? Repellendus nesciunt ipsam
-                odit!</p>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    After walking from Fieldswood, Ember arrives at the docks in Seabrook. She locates the ship which
+                    was meant to deliver the cloth, and asks the captain what happened.
+                </p>
+                <p>
+                    “There was a mix-up with the shipments, and by the time that we realized the cloth had already been
+                    sent to the wrong place. Could you possibly go and retrieve the cloth shipments from where they were
+                    sent and give those people the correct shipments?”
+                </p>
+                <p class="directions">Visit the following places to retrieve the cloth:</p>
+                <div class="travel_buttons">
+                    <button data-destination="beach" data-travel-type="travel">The Beach</button>
+                    <button data-destination="cave" data-travel-type="travel">A Nearby Cave</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>The captain offers you his thanks for fixing the shipments. You return to Fieldswood.</p>
+                <div class="travel_buttons">
+                    <button data-destination="seamstress" data-travel-type="complete">Return to the Seamstress</button>
+                </div>
+            </div>
         </section>
 
-        <section class="story_section" id="fifth">
-            <h2>Fifth</h2>
+        <section class="story_section" id="beach" data-complete="false">
+            <h2>The Beach</h2>
             <div class="image_area"></div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum illum, ad consequuntur sapiente est
-                provident, beatae, temporibus dicta dignissimos vitae quis odit? Eaque quo similique labore veniam unde
-                fugit aliquid cupiditate sit ex laboriosam fugiat et, dolorem odio. Sunt quos nemo beatae soluta
-                expedita iure vitae laborum quo tenetur ipsa ut animi, nulla dignissimos rem temporibus vero delectus
-                ducimus dolorum sapiente maiores nihil tempora! Porro, vero possimus? Vero placeat atque magni nobis
-                minus sed voluptates est quas repellat porro natus obcaecati cupiditate ab excepturi molestias veniam
-                voluptas, doloremque neque sit, qui quaerat, facilis dolorum ut repudiandae? Repellendus nesciunt ipsam
-                odit!</p>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Leaving the docks, Ember walks down the beach until she finds the fisherman the captain told her to
+                    find.
+                </p>
+                <p>
+                    “Thank goodness. I really needed this net to keep fishing. Here, take this with you.”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="seabrook" data-travel-type="complete">Return to Seabrook</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="cave" data-complete="false">
+            <h2>A Nearby Cave</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember walks inland until she finds a small cave. Inside she finds a small woman sitting near a fire.
+                </p>
+                <p>
+                    “Took them long enough. Here, give me my food and then you can leave with the cloth.”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="seabrook" data-travel-type="complete">Return to Seabrook</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="healer" data-complete="false">
+            <h2>Healer</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember pushes open the door to the healer’s shop. Inside, she finds the healer working at a table.
+                    She asks her for medical supplies for her journey.
+                </p>
+                <p>
+                    “Of course, of course. You really should have some cream with you though, and I’m out of one of the
+                    ingredients. Would you go north to the edge of the forest to gather it for me?”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="forest_edge" data-travel-type="travel">Head to the Forest's Edge</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember gives the herbs to the healer. In return, the healer gives her a pack of healing supplies and
+                    wishes her good health on her journey.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="fieldswood" data-travel-type="complete">Return to the Town Square</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="forest_edge" data-complete="false">
+            <h2>The Forest's Edge</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Reaching the edge of the forest, Ember crouches down to pick some of the herbs the healer needs.
+                    When she’s finished, she returns to the healer in Fieldswood.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="healer" data-travel-type="complete">Return to the Healer</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="food_vendor" data-complete="false">
+            <h2>Food Vendor</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember walks up to a nearby food stand, looking to purchase food for her journey. As she finishes
+                    buying what she needs, the vendor asks her a question.
+                </p>
+                <p>
+                    “Say, you’re a traveler, right? My friend is traveling to visit me, but he hasn’t arrived yet and I
+                    have a feeling that he has gotten lost on the south path. Would you go and find him?”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="south_path" data-travel-type="travel">Head to the South Path</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Ember and the vendor’s friend arrive in the town center. The vendor is grateful and wishes Ember
+                    safety on her travels.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="fieldswood" data-travel-type="complete">Return to the Town Square</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="south_path" data-complete="false">
+            <h2>The South Path</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    As Ember walks along the path that leads south from Fieldswood, she spots a bag sitting on the side
+                    of the road. Curious, she approaches and finds that it belongs to the vendor’s friend. She picks it
+                    up and continues walking along the path.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="south_path" data-travel-type="travel">Continue along the path</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Further along the path, Ember finds the vendor’s friend resting on some rocks, drawing the nearby
+                    flowers in a sketchbook.
+                </p>
+                <p>
+                    “Whoops, I must’ve lost track of time. You see, I took a wrong turn and ended up on the long way to
+                    town, and then I passed these flowers, and I found them so pretty that I just had to come back and
+                    sketch them.”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="food_vendor" data-travel-type="complete">Return to the Food Vendor</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="bridge" data-complete="false">
+            <h2>The Bridge</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Following the path east, Ember comes upon a bridge over a small river. Near the bridge is a small
+                    house, and its owner is standing outside near the bridge.
+                </p>
+                <p>
+                    “Ah, perfect timing. My dog has run off and I can’t seem to find him, but he loves to meet new people. It’s
+                    likely that he’s in the field to the north. Could you go find him?”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="north_field" data-travel-type="travel">Head to into the North Field</button>
+                </div>
+            </div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    You return to the bridge and give the dog to its owner, who crouches down and hugs it close.
+                </p>
+                <p>
+                    “Oh, thank you very much! Good luck on your travels, and I’m sure this menace here would love to
+                    play with you again sometime.”
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="forest_entrance" data-travel-type="complete">Continue Across the Bridge and Along the Path</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="north_field" data-complete="false">
+            <h2>The North Field</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    Leaving the path, Ember heads north. Soon, a fluffy dog bounds up to her, wagging his tail and
+                    nudging her hand. Laughing, she pets him and leads him back to his owner.
+                </p>
+                <div class="travel_buttons">
+                    <button data-destination="bridge" data-travel-type="complete">Return to the Bridge</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="story_section" id="forest_entrance">
+            <h2>The Forest Entrance</h2>
+            <div class="image_area"></div>
+            <div class="inner_section" data-visible="false">
+                <p>
+                    After crossing the bridge, Ember walks until she reaches the forest’s edge. Here, the path widens
+                    and becomes easier to follow.
+                </p>
+                <p>
+                    Ember glances back towards Fieldswood where it sits on the horizon. She takes a deep breath, and
+                    continues walking into the forest.
+                </p>
+            </div>
         </section>
     </main>
 

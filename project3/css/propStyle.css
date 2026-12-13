@@ -51,6 +51,10 @@ h3 {
     padding-left: 2rem;
 }
 
+ul {
+    padding-left: 3rem;
+}
+
 img {
     display: block;
     object-fit: contain;
